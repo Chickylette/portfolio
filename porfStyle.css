@@ -56,14 +56,15 @@ img {
     z-index: 100;
     background: var(--dark);
     color: white;
-    box-shadow: 0 2px 12px rgba(0,0,0,.12);
+    padding: 0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .12);
 }
 
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 70px;
+    min-height: 48px;
     gap: 20px;
 }
 
