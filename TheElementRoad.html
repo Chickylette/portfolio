@@ -6,13 +6,1091 @@
     <title>The Element Road</title>
     <link rel="stylesheet" href="common.css">
     <link rel="stylesheet" href="TheElementRoad.css">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js">
+    </script>
 </head>
 <body>
-    <div id="menuContainer"></div>  
+    <div id="menuContainer"></div>
+    
+    <section id="TheElementRoad">
+        <h2>The Element Road</h2>
+
+        <p>
+            The Element Road is a third-person RPG that sets in a world possessed with magic. 
+            The player's gifted talent grants the power to retrieve elements from surrounding objects, 
+            thus create objects or spells to solve daily requests or fight against monsters.
+            The player embarks on their own journey.
+        </p>
+
+        <section id="role">
+            <h3>Role & Responsibilities</h3>
+
+            <div class="role-container">
+                <div class="role-card">
+                    <div class="role-icon">⚙️</div>
+                    <h3>System Designer</h3>
+                    <p>
+                        Element Grab, Spell Casting and Variations, Inventory, Item Crafting, 
+                        Quest Progression, NPC Interaction and Dialogue
+                    </p>
+                </div>
+
+                <div class="role-card">
+                    <div class="role-icon">⚔️</div>
+                    <h3>Combat Designer</h3>
+                    <p>
+                        Player's Spells, Enemy AI Behaviour, Attack Execution, Enemy Variants 
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mechanics">
+            <h3>Core Mechanics</h3>
+
+            <section id="grab-element">
+                <h3>Grab Element System</h3>
+
+                <section id="grab-overview">
+                    <h3>Mechanic Overview</h3>
+                    <p>
+                        The Grab Element System is a core gameplay mechanic
+                        that allows players to extract elemental properties
+                        from naturally occurring objects in the environment.
+                        These elements serve as the foundation for spell
+                        crafting and certain item crafting interactions.
+                    </p>
+
+                    <p>
+                        Players can hold up to two active elements,
+                        one in each hand. By acquiring different elements
+                        from their surroundings, players can experiment
+                        with elemental combinations to create spells
+                        and overcome challenges during exploration,
+                        puzzle-solving, and combat.
+                    </p>
+                </section>
+                
+                <section id="grab-source">
+                    <h3>Element Sources</h3>
+                    <p>
+                        Each element is associated with specific
+                        environmental sources. Players must identify
+                        and interact with these sources to acquire
+                        the elements required for crafting.
+                    </p>
+
+                    <table class="element-table">
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Example Sources</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Earth</td>
+                                <td>Stones, Natural Pathways</td>
+                            </tr>
+                            <tr>
+                                <td>Water</td>
+                                <td>Ponds, Rivers, Lakes</td>
+                            </tr>
+                            <tr>
+                                <td>Wind</td>
+                                <td>Wind Chimes, Strong Wind on Bridges</td>
+                            </tr>
+                            <tr>
+                                <td>Wood</td>
+                                <td>Trees</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <p>
+                        To maintain consistency within the game's
+                        elemental system, only pure, naturally occurring
+                        materials can serve as elemental sources.
+                        For example, players can extract Wood from
+                        a living tree, but not from processed wooden
+                        planks or furniture.
+                    </p>
+                </section>
+
+                <section id="grab-interaction">
+                    <h3>Player Interaction</h3>
+                    <p>
+                        When the player hovers their cursor over a valid
+                        elemental source, the cursor changes into a
+                        pointing hand to indicate that the object
+                        is interactable.
+                    </p>
+
+                    <p>
+                        Left-clicking acquires the element into the
+                        player's left hand, while right-clicking
+                        assigns it to the right hand. The corresponding
+                        HUD element slot updates immediately to
+                        display the newly acquired element.
+                    </p>
+
+                    <p>
+                        Each hand can hold only one active element.
+                        Acquiring another element automatically
+                        replaces the previously held element,
+                        allowing players to adapt their elemental
+                        combinations without cooldown restrictions.
+                    </p>
+                </section>
+           
+                <section id="element-acquisition-flow">
+                    <h3>Element Acquisition Flow</h3>
+
+                    <p>
+                        The following flowchart illustrates how the
+                        Grab Element System processes player interaction,
+                        validates elemental sources, and updates
+                        the currently held elements.
+                    </p>
+
+                    <div class="flowchart-container">
+                        <pre class="mermaid">
+                            flowchart TD
+                                A([Player Hovers Over Object])
+                                B{Valid Elemental Source?}
+                                C[Display Normal Cursor]
+                                D[Display Pointer Hand Cursor]
+                                E{Player Clicks?}
+                                F{Acquisition Conditions Met?}
+                                G[Acquisition Fails]
+                                H{Which Mouse Button?}
+                                I[Select Left Hand Slot]
+                                J[Select Right Hand Slot]
+                                K[Replace Existing Element]
+                                L[Store Acquired Element]
+                                M[Update HUD Element Icon]
+                                N[Play Element-Coloured Hand Effect]
+                                O([Element Ready for Crafting])
+
+                                A --> B
+                                B -- No --> C
+                                B -- Yes --> D
+                                D --> E
+                                E -- No --> D
+                                E -- Yes --> F
+                                F -- No --> G
+                                F -- Yes --> H
+                                H -- Left Click --> I
+                                H -- Right Click --> J
+                                I --> K
+                                J --> K
+                                K --> L
+                                L --> M
+                                M --> N
+                                N --> O
+
+                                classDef startEnd fill:#eee8ff,stroke:#8056e8,color:#333
+                                classDef decision fill:#fff4d6,stroke:#d4a237,color:#333
+                                classDef process fill:#f7f8fb,stroke:#aaa,color:#333
+                                classDef failure fill:#ffe8e8,stroke:#d66,color:#333
+
+                                class A,O startEnd
+                                class B,E,F,H decision
+                                class D,I,J,K,L,M,N process
+                                class C,G failure
+                        </pre>
+                    </div>
+                </section>
+
+                <section id="grab-rationale">
+                    <h3>Design Rationale</h3>
+                    <p>
+                        The Grab Element System was designed to make
+                        environmental interaction a fundamental part
+                        of gameplay rather than a secondary activity.
+                        By requiring players to obtain elements from
+                        their surroundings, the system encourages
+                        exploration, environmental awareness, and
+                        strategic decision-making.
+                    </p>
+
+                    <p>
+                        Limiting players to one element per hand
+                        introduces a deliberate constraint on
+                        resource management. Players must consider
+                        which elements to retain and when to
+                        replace them, particularly when preparing
+                        for combat or solving environmental puzzles.
+                    </p>
+
+                    <p>
+                        Allowing elements to be replaced instantly
+                        prevents the system from becoming overly
+                        restrictive, supporting experimentation
+                        with different combinations. Together with
+                        clear visual feedback, these decisions aim
+                        to create an intuitive mechanic that
+                        connects exploration, spell crafting,
+                        and combat into a cohesive gameplay loop.
+                    </p>
+                </section>
+            </section>
+                
+                <section id="spell-crafting">
+                    <h3>Spell Crafting System</h3>
+
+                    <section id="spell-overview">
+                        <h3>Mechanic Overview</h3>
+                        <p>
+                            The Spell Crafting System is a core gameplay mechanic
+                            that allows players to combine elements acquired
+                            from the environment to create spells. Rather than
+                            unlocking every spell through conventional
+                            progression, players are encouraged to experiment
+                            with elemental combinations to discover new
+                            abilities.
+                        </p>
+
+                        <p>
+                            Each spell is associated with a predefined elemental
+                            recipe. By combining the elements held in their
+                            left and right hands, players can craft spells
+                            with different combat and utility functions.
+                            These spells can then be used to overcome enemies,
+                            interact with the environment, and solve puzzles.
+                        </p>
+                    </section>
+
+                    <section id="spell-crafting-flow">
+                        <h3>Spell Crafting Workflow</h3>
+
+                        <p>
+                            The following diagram illustrates the process
+                            of acquiring elements, crafting a spell,
+                            and using the resulting ability.
+                        </p>
+
+                        <section id="crafting-flow">
+                            <div class="crafting-flow">
+
+                            <!-- Step 1: Element Acquisition -->
+                            <div class="flow-step">
+                                <span class="flow-number">01</span>
+                                <h4>Element Acquisition</h4>
+                                <p>
+                                    Collect elements from environmental sources.
+                                </p>
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <!-- Two Element Slots -->
+                            <div class="element-pair">
+
+                                <div class="element-card">
+                                    <div class="element-icon">🌳</div>
+                                    <h4>Left Hand</h4>
+                                    <p>Wood</p>
+                                </div>
+
+                                <div class="element-combine">+</div>
+
+                                <div class="element-card">
+                                    <div class="element-icon">💧</div>
+                                    <h4>Right Hand</h4>
+                                    <p>Water</p>
+                                </div>
+
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <!-- Step 2: Spell Crafting -->
+                            <div class="flow-step">
+                                <span class="flow-number">02</span>
+                                <h4>Spell Crafting</h4>
+                                <p>
+                                    Press <strong>F</strong> to combine
+                                    the elements and validate the recipe.
+                                </p>
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <!-- Step 3: Crafted Spell -->
+                            <div class="flow-step crafted-spell">
+                                <span class="flow-number">03</span>
+                                <div class="spell-icon">✨</div>
+                                <h4>Crafted Spell</h4>
+                                <p>
+                                    The resulting spell is assigned
+                                    to the spell slot with its
+                                    available number of uses.
+                                </p>
+                            </div>
+
+                            <div class="flow-arrow">↓</div>
+
+                            <!-- Step 4: Spell Casting -->
+                            <div class="flow-step">
+                                <span class="flow-number">04</span>
+                                <h4>Spell Casting</h4>
+                                <p>
+                                    Press <strong>R</strong> to validate
+                                    the target and cast the spell.
+                                    One use is consumed after
+                                    a successful cast.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="spell-behaviour">
+                        <h3>Spell Behaviour</h3>
+                        <p>
+                            Once crafted, spells provide different
+                            ways for players to interact with enemies
+                            and the environment. Each spell has
+                            predefined attributes, including damage,
+                            range, size, duration, travel speed,
+                            and available uses, depending on
+                            its intended behaviour.
+                        </p>
+
+                        <p>
+                            Spells are classified into several
+                            categories based on their gameplay
+                            functions.
+                        </p>
+
+                        <table class="spell-table">
+                            <thead>
+                                <tr>
+                                    <th>Cast Type</th>
+                                    <th>Gameplay Function</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Projectile</td>
+                                    <td>
+                                        Launches a projectile towards
+                                        a target or direction.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Area of Effect (AoE)</td>
+                                    <td>
+                                        Applies an effect within
+                                        a designated area, either
+                                        instantly or over time.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Crowd Control (CC)</td>
+                                    <td>
+                                        Applies negative status effects,
+                                        such as stun or freeze,
+                                        to restrict enemy actions.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Spawn Object</td>
+                                    <td>
+                                        Creates temporary objects
+                                        within the game world.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <section id="cassting-targeting">
+                        <h3>Spell Casting and Targeting</h3>
+                        <p>
+                            Players can cast their currently equipped
+                            spell by pressing <strong>R</strong>.
+                            Before casting, the system validates
+                            the spell's remaining uses and
+                            targeting requirements.
+                        </p>
+
+                        <p>
+                            Different spells use different targeting
+                            methods. Some spells can be directed
+                            freely using the cursor, while others
+                            require a valid ground location or
+                            a specific target actor.
+                        </p>
+
+                        <p>
+                            Upon successful casting, the spell
+                            executes its predefined behaviour
+                            and consumes one use. Once all
+                            available uses have been depleted,
+                            the spell can no longer be cast.
+                            Players must craft another spell
+                            to replace or replenish their
+                            available abilities.
+                        </p>
+                    </section>
+
+                    <section id="casting-rationale">
+                        <h3>Design Rationale</h3>
+                        <p>
+                            The Spell Crafting System was designed
+                            to establish a direct relationship
+                            between environmental exploration,
+                            player experimentation, and combat
+                            progression. Rather than providing
+                            players with a fixed collection
+                            of abilities, the system encourages
+                            them to discover spells by interacting
+                            with the game world and experimenting
+                            with elemental combinations.
+                        </p>
+
+                        <p>
+                            The decision to support order-dependent
+                            recipes increases the number of
+                            possible outcomes from a limited
+                            selection of elements. This introduces
+                            additional depth to the crafting
+                            system and rewards players who
+                            experiment with different arrangements.
+                        </p>
+
+                        <p>
+                            Limiting each crafted spell to a
+                            predefined number of uses encourages
+                            players to consider when and where
+                            to use their abilities. Combined
+                            with the two-element carrying
+                            restriction, this creates meaningful
+                            decisions around elemental selection,
+                            spell preparation, and resource
+                            management.
+                        </p>
+
+                        <p>
+                            By supporting multiple spell categories
+                            and targeting methods, the system
+                            also allows players to approach
+                            encounters in different ways.
+                            The overall design aims to create
+                            a flexible gameplay experience
+                            in which experimentation and
+                            environmental awareness are
+                            essential to player progression.
+                        </p>
+                    </section>
+                </section>
+            </section>
+        </section>
+                
+        <section id="combat">
+
+            <h3>Combat</h3>
+
+            <!-- Overview -->
+            <section id="combat-overview">
+                <h3>Mechanic Overview</h3>
+
+                <p>
+                    Combat in The Element Road is built around
+                    elemental spellcasting, encouraging players
+                    to adapt their abilities to different enemy
+                    behaviours and combat situations.
+                    Rather than relying on a fixed set of attacks,
+                    players acquire elements from their surroundings
+                    and combine them to craft spells with different
+                    offensive and utility functions.
+                </p>
+
+                <p>
+                    Enemies are controlled through an AI State Tree
+                    that manages their movement, target selection,
+                    attack execution, and reactions to player
+                    actions. Each enemy has its own attributes
+                    and attack patterns, requiring players to
+                    consider positioning, timing, and spell
+                    selection during encounters.
+                </p>
+            </section>
+
+            <!-- Combat Loop -->
+            <section id="combat-loop">
+                <h3>Combat Gameplay Loop</h3>
+
+                <p>
+                    The combat system integrates environmental
+                    interaction, spell crafting, and enemy
+                    encounters into a continuous gameplay loop.
+                </p>
+
+                <ol class="combat-timeline">
+                    <li>
+                        <h4>Observe the Enemy</h4>
+                        <p>
+                            Identify an enemy and analyse its
+                            behaviour and attack patterns.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Acquire Elements</h4>
+                        <p>
+                            Collect elements from nearby
+                            environmental sources.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Craft a Spell</h4>
+                        <p>
+                            Combine the acquired elements
+                            to create an appropriate spell.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Position and Target</h4>
+                        <p>
+                            Move into position and select
+                            a valid target or casting location.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Execute Attacks</h4>
+                        <p>
+                            Cast spells to damage enemies,
+                            apply status effects, or
+                            influence the environment.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Adapt to Enemy Behaviour</h4>
+                        <p>
+                            Respond to attacks through
+                            movement, repositioning,
+                            and spell selection.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h4>Defeat and Progress</h4>
+                        <p>
+                            Defeat enemies and advance
+                            applicable quest objectives.
+                        </p>
+                    </li>
+                </ol>
+            </section>
+
+            <!-- Spell Combat -->
+            <section id="combat-spells">
+                <h3>Elemental Spell Combat</h3>
+
+                <p>
+                    Spells serve as the player's primary
+                    combat abilities. Each spell has
+                    predefined attributes that determine
+                    its behaviour, including damage,
+                    range, duration, size, and
+                    available uses.
+                </p>
+
+                <p>
+                    Different spell categories provide
+                    different tactical options.
+                    Projectile spells allow players
+                    to attack targets from a distance,
+                    while Area-of-Effect spells can
+                    influence multiple enemies within
+                    a designated area.
+                </p>
+
+                <p>
+                    Crowd Control spells can restrict
+                    enemy actions through effects such
+                    as Root, Stun, or Slow. Other spells
+                    can create temporary objects
+                    within the environment, providing
+                    additional possibilities for
+                    combat interactions.
+                </p>
+
+                <p>
+                    As crafted spells have a limited
+                    number of uses, players must
+                    consider when to cast their
+                    available abilities and when
+                    to acquire new elements to
+                    craft replacement spells.
+                </p>
+            </section>
+
+            <!-- Enemy AI -->
+            <section id="combat-enemy-ai">
+                <h3>Enemy AI Behaviour</h3>
+
+                <p>
+                    Enemy behaviour is managed through
+                    Unreal Engine's AI State Tree.
+                    The system evaluates the current
+                    combat situation and determines
+                    the enemy's next action based on
+                    target availability, attack range,
+                    cooldowns, and other conditions.
+                </p>
+
+                <p>
+                    When a valid target enters an
+                    enemy's detection range, the
+                    enemy selects a target and
+                    evaluates its available attacks.
+                    If the target is outside the
+                    required attack range, the enemy
+                    attempts to approach using
+                    AI navigation.
+                </p>
+
+                <p>
+                    Once the target is within range,
+                    the enemy executes its selected
+                    attack. After completing the
+                    action, the AI re-evaluates
+                    the combat situation and
+                    determines its next behaviour.
+                </p>
+
+                <p>
+                    By default, enemies prioritise
+                    the nearest valid target.
+                    Targets can include the player,
+                    allied summoned actors, and
+                    other designated combat entities.
+                    This allows enemies to respond
+                    to different actors rather
+                    than exclusively targeting
+                    the player character.
+                </p>
+                
+                <div class="flowchart-container">
+                    <pre class="mermaid">
+                        flowchart TD
+                            A([Idle])
+                            B{Valid Target Detected?}
+                            C[Select Target]
+                            D[Evaluate Available Attacks]
+                            E{Attack Available?}
+                            F{Target Within Attack Range?}
+                            G[Chase Target]
+                            H[Execute Attack]
+                            I[Apply Damage and Effects]
+                            J[Attack Cooldown]
+                            K{Target Still Valid?}
+                            L[Return to Origin]
+                            M[Re-evaluate Combat]
+
+                            A --> B
+                            B -- No --> A
+                            B -- Yes --> C
+                            C --> D
+                            D --> E
+                            E -- No --> M
+                            E -- Yes --> F
+                            F -- No --> G
+                            G --> M
+                            F -- Yes --> H
+                            H --> I
+                            I --> J
+                            J --> K
+                            K -- Yes --> M
+                            K -- No --> L
+                            M --> D
+                            L --> A
+                    </pre>
+                </div>
+
+            </section>
+
+            <!-- Attack Selection -->
+            <section id="combat-attack-selection">
+                <h3>Enemy Attack Selection</h3>
+
+                <p>
+                    Enemies may possess multiple attacks
+                    with different ranges, damage values,
+                    cooldowns, and execution conditions.
+                    The AI selects an available attack
+                    based on predefined priorities
+                    or weighted probabilities.
+                </p>
+
+                <p>
+                    For example, an enemy may use
+                    a weighted attack selection system
+                    that favours normal attacks while
+                    occasionally performing a more
+                    powerful special attack.
+                </p>
+
+                <table class="spell-table">
+                    <thead>
+                        <tr>
+                            <th>Attack Type</th>
+                            <th>Selection Weight</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Normal Attack</td>
+                            <td>75%</td>
+                            <td>
+                                Provides consistent
+                                offensive pressure.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Special Attack</td>
+                            <td>25%</td>
+                            <td>
+                                Introduces additional
+                                attack patterns and
+                                combat challenges.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    Attack availability is validated
+                    before selection. Attacks that
+                    are on cooldown or fail their
+                    execution requirements are
+                    excluded from consideration.
+                </p>
+            </section>
+
+            <!-- Attack Execution -->
+            <section id="combat-attack-execution">
+                <h3>Attack Execution and Hit Detection</h3>
+
+                <p>
+                    Enemy attacks are synchronised
+                    with their corresponding animations
+                    to ensure that damage is applied
+                    at the appropriate moment.
+                </p>
+
+                <p>
+                    Animation Notifies are used
+                    to control when an attack's
+                    hit detection becomes active
+                    and when it is disabled.
+                    This prevents attacks from
+                    applying damage outside their
+                    intended animation windows.
+                </p>
+
+                <p>
+                    During an attack, the system
+                    detects valid targets within
+                    the designated hit area and
+                    applies the corresponding
+                    damage and additional effects.
+                    Once the attack finishes,
+                    the AI returns to behaviour
+                    evaluation.
+                </p>
+            </section>
+
+            <!-- Status Effects -->
+            <section id="combat-status-effects">
+                <h3>Status Effects and Crowd Control</h3>
+
+                <p>
+                    Spells can apply status effects
+                    that temporarily modify enemy
+                    behaviour. These effects
+                    provide additional tactical
+                    options beyond direct damage,
+                    allowing players to interrupt,
+                    restrict, or reposition enemies.
+                </p>
+
+                <table class="spell-table">
+                    <thead>
+                        <tr>
+                            <th>Status Effect</th>
+                            <th>Gameplay Impact</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Root</td>
+                            <td>
+                                Prevents movement
+                                for a specified duration.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Stun</td>
+                            <td>
+                                Temporarily prevents
+                                the target from acting.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Slow</td>
+                            <td>
+                                Reduces the target's
+                                movement speed.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Damage over Time</td>
+                            <td>
+                                Applies damage
+                                periodically.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Knockback</td>
+                            <td>
+                                Displaces the target
+                                from its current position.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    Status effects have defined
+                    durations and modify the
+                    enemy's existing behaviour.
+                    When an effect expires,
+                    the affected behaviour
+                    returns to its normal state.
+                </p>
+            </section>
+
+            <!-- Enemy Variants -->
+            <section id="combat-enemy-variants">
+                <h3>Enemy Variants and Encounter Design</h3>
+
+                <p>
+                    The Enemy System supports
+                    different enemy variants
+                    through a shared framework
+                    for movement, targeting,
+                    damage handling, and
+                    combat behaviour.
+                </p>
+
+                <p>
+                    The Forest Level features
+                    four designed Slime variants:
+                    Small Earth Slime,
+                    Small Wood Slime,
+                    King Slime, and Queen Slime.
+                    These enemies share common
+                    mechanics while differing
+                    in attributes and attack
+                    patterns.
+                </p>
+
+                <table class="spell-table">
+                    <thead>
+                        <tr>
+                            <th>Enemy</th>
+                            <th>Normal Attack</th>
+                            <th>Special Attack</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Small Earth Slime</td>
+                            <td>Single melee punch</td>
+                            <td>
+                                Leaping attack followed
+                                by a backflip.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Small Wood Slime</td>
+                            <td>Single melee punch</td>
+                            <td>
+                                Leaping attack followed
+                                by a backflip.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>King Slime</td>
+                            <td>
+                                Three consecutive
+                                melee attacks.
+                            </td>
+                            <td>
+                                Charged area-of-effect
+                                explosion.
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>Queen Slime</td>
+                            <td>
+                                Three consecutive
+                                melee attacks.
+                            </td>
+                            <td>
+                                Charged area-of-effect
+                                explosion.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    The larger Slime variants
+                    introduce more demanding
+                    attack patterns. Their
+                    special attack involves
+                    charging an explosion
+                    centred on the enemy,
+                    requiring players to
+                    recognise the warning
+                    and move outside
+                    the affected area.
+                </p>
+
+                <p>
+                    A short recovery period
+                    follows the explosion,
+                    creating an opportunity
+                    for players to counterattack.
+                    This introduces a clear
+                    relationship between
+                    attack recognition,
+                    defensive movement,
+                    and offensive timing.
+                </p>
+            </section>
+
+            <!-- Feedback -->
+            <section id="combat-feedback">
+                <h3>Combat Feedback</h3>
+
+                <p>
+                    Visual and audio feedback
+                    are used to communicate
+                    successful attacks,
+                    damage reception,
+                    and changes in enemy state.
+                </p>
+
+                <p>
+                    Enemies may react to
+                    incoming damage through
+                    hit reactions that temporarily
+                    interrupt their current actions.
+                    Attack animations, hit detection,
+                    and visual effects are
+                    coordinated to communicate
+                    the timing and impact
+                    of combat interactions.
+                </p>
+            </section>
+
+            <!-- Design Rationale -->
+            <section id="combat-rationale">
+                <h3>Design Rationale</h3>
+
+                <p>
+                    The Combat System was designed
+                    to encourage players to adapt
+                    their strategies according
+                    to enemy behaviour and the
+                    elemental resources available
+                    in their surroundings.
+                    By connecting spell crafting
+                    with combat, players must
+                    consider both the abilities
+                    they prepare and the situations
+                    in which they use them.
+                </p>
+
+                <p>
+                    The use of an AI State Tree
+                    provides a structured approach
+                    to enemy behaviour, allowing
+                    enemies to respond dynamically
+                    to target movement, attack
+                    availability, and changes
+                    in combat conditions.
+                    A shared enemy framework
+                    also supports the creation
+                    of additional enemy variants
+                    without redesigning the
+                    entire combat system.
+                </p>
+
+                <p>
+                    Enemy attacks were designed
+                    around recognisable animation
+                    sequences and distinct
+                    execution windows.
+                    In particular, the charged
+                    explosion used by larger
+                    Slime enemies incorporates
+                    a visible warning and
+                    recovery period, rewarding
+                    players who recognise
+                    attack patterns and respond
+                    with appropriate positioning.
+                </p>
+
+                <p>
+                    Crowd Control effects
+                    introduce additional
+                    tactical depth by allowing
+                    players to influence enemy
+                    movement and actions.
+                    Together, these mechanics
+                    aim to create a combat
+                    experience that rewards
+                    experimentation, observation,
+                    and decision-making rather
+                    than relying exclusively
+                    on damage output.
+                </p>
+            </section>
+
+        </section>
+
+        <section id="itch">
+            <h3>Itch.io Page</h3>
+            <p><a href="https://chickylette.itch.io/the-element-road">Download the game on the Itch.io page</a></p>
+        </section>
+    </section>
 </body>
 
 <div id="footerContainer"></div>
 
-<script src="script.js"></script>
+<script src="script.js"></script>   
 
 </html>
