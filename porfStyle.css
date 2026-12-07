@@ -24,12 +24,12 @@ section {
 h2 {
   font-size: 28px;
   margin-bottom: 15px;
-  color: #2c3e50;
+  color: #222222;
 }
 
 h3 {
   font-size: 20px;
-  color: #37474f;
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -63,7 +63,7 @@ p {
 .project:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  border-color: #ffa726;
+  border-color: #555555;
 }
 
 .project img {
