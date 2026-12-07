@@ -24,12 +24,12 @@ section {
 h2 {
   font-size: 28px;
   margin-bottom: 15px;
-  color: #2c3e50;
+  color: #222222;
 }
 
 h3 {
   font-size: 20px;
-  color: #37474f;
+  color: #333333;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -63,7 +63,7 @@ p {
 .project:hover {
   transform: translateY(-5px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-  border-color: #ffa726;
+  border-color: #555555;
 }
 
 .project img {
@@ -99,4 +99,185 @@ p {
   .project {
     width: 100%;
   }
+}
+
+:root {
+    --primary: #222222;
+    --primary-light: #eeeeee;
+    --dark: #111111;
+    --text: #222222;
+    --muted: #666666;
+    --background: #f4f4f4;
+    --white: #ffffff;
+    --border: #dddddd;
+}
+
+
+/* Monochrome Colour Theme */
+
+/* Navigation */
+
+.logo span {
+    color: #cccccc;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+}
+
+/* Hero Banner */
+
+.hero {
+    background:
+        linear-gradient(
+            110deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(40, 40, 40, 0.75)
+        ),
+        url("images/PortfolioBanner.jpg")
+        center/cover;
+
+    color: #ffffff;
+}
+
+.eyebrow {
+    color: #bbbbbb;
+}
+
+.hero h2 {
+    color: #dddddd;
+}
+
+.hero p {
+    color: #cccccc;
+}
+
+.hero-tags span {
+    border: 1px solid #777777;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+/* Buttons */
+
+.btn-primary {
+    background: #222222;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background: #444444;
+}
+
+.hero .btn-primary {
+    background: #ffffff;
+    color: #111111;
+}
+
+.hero .btn-primary:hover {
+    background: #dddddd;
+}
+
+.btn-outline {
+    border: 1px solid #999999;
+    color: #ffffff;
+}
+
+.btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* About Me */
+
+.about-text p {
+    color: #555555;
+}
+
+.skills-panel {
+    background: #ffffff;
+    border-color: #dddddd;
+}
+
+.skill {
+    background: #f2f2f2;
+    color: #333333;
+}
+
+/* Projects */
+
+.project-thumbnail {
+    background: #eeeeee;
+}
+
+.project-card {
+    background: #ffffff;
+    border-color: #dddddd;
+}
+
+.project-card:hover {
+    border-color: #888888;
+}
+
+.project-category {
+    color: #666666;
+}
+
+.project-tags span {
+    background: #eeeeee;
+    color: #444444;
+}
+
+.project-link {
+    color: #222222;
+}
+
+/* Project Filters */
+
+.filter-btn {
+    background: #ffffff;
+    color: #333333;
+    border-color: #dddddd;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #222222;
+    color: #ffffff;
+    border-color: #222222;
+}
+
+/* Footer */
+
+.site-footer {
+    background: #111111;
+    color: #ffffff;
+}
+
+.footer-links a:hover {
+    color: #bbbbbb;
+}
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    background: #111111;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.3)
+        ),
+        url("images/PortfolioBanner.jpg")
+        center/cover;
+
+    filter: grayscale(100%);
 }
