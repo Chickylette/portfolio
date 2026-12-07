@@ -257,27 +257,3 @@ p {
 .footer-links a:hover {
     color: #bbbbbb;
 }
-
-.hero {
-    position: relative;
-    isolation: isolate;
-    background: #111111;
-}
-
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-
-    background:
-        linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.9),
-            rgba(0, 0, 0, 0.3)
-        ),
-        url("images/PortfolioBanner.jpg")
-        center/cover;
-
-    filter: grayscale(100%);
-}
